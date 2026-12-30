@@ -158,6 +158,16 @@ dialog[open]{animation:enter .2s ease}dialog .content{margin-top:18px;line-heigh
 @keyframes reveal{from{transform:perspective(90cqw) rotateY(75deg) rotate(7deg) scale(.55);opacity:.1}to{transform:none;opacity:1}}
 @media(max-width:620px){.track .tile strong,.track .special strong{font-size:1.85cqw}.track .tile small{font-size:1.85cqw}.event p{font-size:3.25cqw}.event header{font-size:2.95cqw}.held .actions .btn{font-size:3cqw;min-height:9.7cqw}.deck{font-size:2.4cqw}.plaza .actions{gap:1.2cqw}.plaza .btn{gap:1cqw}}
 @media(prefers-reduced-motion:reduce){.event{animation:none}}
+
+.boardwrap{position:relative;min-height:0;flex:none}.board{position:absolute;inset:0}
+.track .special:has(.pawns) .ico{display:none}
+.track .tile:has(.pawns) strong{position:absolute;top:1.55cqw;transform:none;line-height:1.01}
+.track .special:has(.pawns) strong{top:1cqw}
+.track .tile:has(.pawns>:nth-child(3)) strong{display:none}
+.track .pawns:has(>:nth-child(3)){bottom:.35cqw;row-gap:.1cqw}
+.track .city:has(.pawns) .piece{height:3.5cqw}
+.track .city:has(.pawns>:nth-child(3)) .piece{height:2.95cqw}
+@media(max-width:620px){.track .tile:has(.pawns) strong{font-size:1.64cqw}.plaza .btn{padding-inline:2.3cqw}.plaza .actions{max-width:100%}}
 </style>
 </head>
 <body>
@@ -882,7 +892,7 @@ function tiles(tempPos){
  return BOARD.map((t,j)=>{
   const [x,y]=coords(j),d=s.deeds[j],o=s.players[d.owner],active=(tempPos??who(s).at)===j;
   const pawns=s.players.map((p,i)=>!p.out&&(i===s.turn?(tempPos??p.at):p.at)===j?pawn(p.color):'').join('');
-  return '<button class="tile '+(active?'here ':'')+(t.price?'city':'special '+t.kind)+'" aria-label="'+t.name+(t.price?' '+(o?'كراء '+rent(s,j):t.price)+' دج':'')+'" data-cmd="tile:'+j+'" style="grid-column:'+x+';grid-row:'+y+';--tint:'+(t.c||'#ffcd67')+'">'+
+  return '<button class="tile '+(active?'here ':'')+(t.price?'city':'special '+(t.kind==='start'?'square':t.kind))+'" aria-label="'+t.name+(t.price?' '+(o?'كراء '+rent(s,j):t.price)+' دج':'')+'" data-cmd="tile:'+j+'" style="grid-column:'+x+';grid-row:'+y+';--tint:'+(t.c||'#ffcd67')+'">'+
   (t.price?'<span class="stripe">'+(t.k===s.hot?'✦':'')+'</span>':icon(t.kind))+
   '<strong>'+t.name+'</strong>'+(t.price?'<small>'+(o?'<i class="dot" style="background:'+COLORS[o.color]+'"></i> '+(d.level?'★'.repeat(d.level):'')+rent(s,j):t.price)+'</small>':'')+
   (pawns?'<div class="pawns">'+pawns+'</div>':'')+'</button>';
